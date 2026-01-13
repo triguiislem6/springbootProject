@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Espace administrateur - Connexion</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}" />
+</head>
+<body class="auth-shell">
+<div class="auth-layout">
+    <!-- Left hero panel (branding) -->
+    <section class="auth-hero">
+        <div class="auth-hero-inner">
+            <div class="auth-hero-badge">
+                <span class="auth-hero-badge-dot"></span>
+                <span>Training Center • Admin</span>
+            </div>
+            <h1 class="auth-hero-title">Gérez votre centre de formation en toute sérénité.</h1>
+            <p class="auth-hero-subtitle">
+                Accédez au tableau de bord administrateur pour suivre les inscriptions,
+                les sessions pédagogiques, les formateurs et les performances des étudiants.
+            </p>
+            <div class="auth-hero-metrics">
+                <div class="auth-hero-metric">
+                    <div class="auth-hero-metric-label">Étudiants suivis</div>
+                    <div class="auth-hero-metric-value">+500</div>
+                </div>
+                <div class="auth-hero-metric">
+                    <div class="auth-hero-metric-label">Sessions actives</div>
+                    <div class="auth-hero-metric-value">24</div>
+                </div>
+                <div class="auth-hero-metric">
+                    <div class="auth-hero-metric-label">Satisfaction</div>
+                    <div class="auth-hero-metric-value">98%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Right login card -->
+    <section class="auth-panel">
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <h2 class="auth-card-title">Connexion administrateur</h2>
+                <p class="auth-card-subtitle">
+                    Connectez-vous pour accéder au tableau de bord d'administration.
+                </p>
+            </div>
+
+            <div th:if="${param.error}" class="auth-alert auth-alert-error">
+                Email ou mot de passe invalide.
+            </div>
+            <div th:if="${param.logout}" class="auth-alert auth-alert-success">
+                Vous êtes déconnecté.
+            </div>
+
+            <form th:action="@{/admin/login}" method="post">
+                <div class="auth-form-group">
+                    <label for="username">Email</label>
+                    <input type="email" id="username" name="username" required />
+                </div>
+                <div class="auth-form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" required />
+                </div>
+
+                <div class="admin-form-actions" style="margin-top: 1rem;">
+                    <button type="submit" class="admin-btn-primary" style="width: 100%; justify-content: center;">
+                        Se connecter
+                    </button>
+                </div>
+            </form>
+
+            <div class="auth-footer">
+                <span>Pas encore de compte administrateur ?</span>
+                <a th:href="@{/admin/register}" class="auth-link">Créer un compte</a>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

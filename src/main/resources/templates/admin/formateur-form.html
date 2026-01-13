@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin - Formateur</title>
+    <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-shell">
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <div class="admin-sidebar-brand">
+            <div class="admin-sidebar-logo">TC</div>
+            <div>
+                <div class="admin-sidebar-title">Training Center</div>
+                <div class="admin-sidebar-subtitle">Espace administrateur</div>
+            </div>
+        </div>
+        <nav class="admin-sidebar-nav">
+            <a href="/admin/dashboard" class="admin-sidebar-link">Dashboard</a>
+            <a href="/admin/etudiants" class="admin-sidebar-link">Étudiants</a>
+            <a href="/admin/formateurs" class="admin-sidebar-link active">Formateurs</a>
+            <a href="/admin/groupes" class="admin-sidebar-link">Groupes</a>
+            <a href="/admin/specialites" class="admin-sidebar-link">Spécialités</a>
+            <a href="/admin/cours" class="admin-sidebar-link">Cours</a>
+            <a href="/admin/sessions" class="admin-sidebar-link">Sessions</a>
+            <a href="/admin/inscriptions" class="admin-sidebar-link">Inscriptions</a>
+        </nav>
+    </aside>
+
+    <div class="admin-main-area">
+        <header class="admin-topbar">
+            <div class="admin-topbar-user">
+                <div class="admin-user-meta">
+                    <div class="admin-user-name" th:text="${#authentication.name}">admin@example.com</div>
+                    <div class="admin-user-role">Administrateur</div>
+                </div>
+                <form th:action="@{/admin/logout}" method="post">
+                    <button type="submit" class="admin-btn-ghost">Déconnexion</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <div class="admin-page-header">
+                <div>
+                    <h1 class="admin-page-title" th:text="${formateur.id} != null ? 'Modifier le formateur' : 'Nouveau formateur'"></h1>
+                    <p class="admin-page-subtitle">Gérez les informations et la spécialité du formateur</p>
+                </div>
+            </div>
+
+            <section class="admin-card admin-card-form">
+                <form th:action="@{/admin/formateurs/save}" method="post" class="admin-form-grid">
+                    <input type="hidden" name="id" th:value="${formateur.id}" />
+
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Nom</label>
+                        <input type="text" class="admin-form-input" name="nom" th:value="${formateur.nom}" required />
+                    </div>
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Prénom</label>
+                        <input type="text" class="admin-form-input" name="prenom" th:value="${formateur.prenom}" required />
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Email</label>
+                        <input type="email" class="admin-form-input" name="email" th:value="${formateur.email}" required />
+                    </div>
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Téléphone</label>
+                        <input type="text" class="admin-form-input" name="telephone" th:value="${formateur.telephone}" />
+                    </div>
+
+                    <div class="admin-form-group admin-form-group-full">
+                        <label class="admin-form-label">Adresse</label>
+                        <input type="text" class="admin-form-input" name="adresse" th:value="${formateur.adresse}" />
+                    </div>
+
+                    <div class="admin-form-group admin-form-group-full">
+                        <label class="admin-form-label">Spécialité</label>
+                        <input type="text" class="admin-form-input" name="specialite" th:value="${formateur.specialite}" />
+                    </div>
+
+                    <div class="admin-form-actions admin-form-group-full">
+                        <button type="submit" class="admin-btn-primary">Enregistrer</button>
+                        <a href="/admin/formateurs" class="admin-btn-ghost">Annuler</a>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

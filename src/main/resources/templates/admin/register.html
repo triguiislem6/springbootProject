@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Espace administrateur - Inscription</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}" />
+</head>
+<body class="auth-shell">
+<div class="auth-layout">
+    <!-- Left hero panel (same look as login) -->
+    <section class="auth-hero">
+        <div class="auth-hero-inner">
+            <div class="auth-hero-badge">
+                <span class="auth-hero-badge-dot"></span>
+                <span>Training Center • Admin</span>
+            </div>
+            <h1 class="auth-hero-title">Créez votre accès administrateur sécurisé.</h1>
+            <p class="auth-hero-subtitle">
+                Configurez un compte administrateur pour piloter les groupes,
+                les spécialités, les sessions et les inscriptions de votre centre.
+            </p>
+            <div class="auth-hero-metrics">
+                <div class="auth-hero-metric">
+                    <div class="auth-hero-metric-label">Gestion centralisée</div>
+                    <div class="auth-hero-metric-value">100%</div>
+                </div>
+                <div class="auth-hero-metric">
+                    <div class="auth-hero-metric-label">Rôles supportés</div>
+                    <div class="auth-hero-metric-value">3</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Right register card -->
+    <section class="auth-panel">
+        <div class="auth-card">
+            <div class="auth-card-header">
+                <h2 class="auth-card-title">Créer un compte administrateur</h2>
+                <p class="auth-card-subtitle">
+                    Renseignez vos informations pour accéder à l'espace d'administration.
+                </p>
+            </div>
+
+            <div th:if="${error}" class="auth-alert auth-alert-error" th:text="${error}"></div>
+            <div th:if="${success}" class="auth-alert auth-alert-success" th:text="${success}"></div>
+
+            <form th:action="@{/admin/register}" method="post">
+                <div class="auth-form-group">
+                    <label for="nom">Nom</label>
+                    <input type="text" id="nom" name="nom" th:value="${admin.nom}" required />
+                </div>
+                <div class="auth-form-group">
+                    <label for="prenom">Prénom</label>
+                    <input type="text" id="prenom" name="prenom" th:value="${admin.prenom}" required />
+                </div>
+                <div class="auth-form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" th:value="${admin.email}" required />
+                </div>
+                <div class="auth-form-group">
+                    <label for="motPasse">Mot de passe</label>
+                    <input type="password" id="motPasse" name="motPasse" required />
+                </div>
+
+                <div class="admin-form-actions" style="margin-top: 1rem;">
+                    <button type="submit" class="admin-btn-primary" style="width: 100%; justify-content: center;">
+                        Créer le compte
+                    </button>
+                </div>
+            </form>
+
+            <div class="auth-footer">
+                <span>Vous avez déjà un compte ?</span>
+                <a th:href="@{/admin/login}" class="auth-link">Revenir à la connexion</a>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

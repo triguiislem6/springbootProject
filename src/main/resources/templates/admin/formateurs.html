@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin - Formateurs</title>
+    <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-shell">
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <div class="admin-sidebar-brand">
+            <div class="admin-sidebar-logo">TC</div>
+            <div>
+                <div class="admin-sidebar-title">Training Center</div>
+                <div class="admin-sidebar-subtitle">Espace administrateur</div>
+            </div>
+        </div>
+        <nav class="admin-sidebar-nav">
+            <a href="/admin/dashboard" class="admin-sidebar-link">Dashboard</a>
+            <a href="/admin/etudiants" class="admin-sidebar-link">Étudiants</a>
+            <a href="/admin/formateurs" class="admin-sidebar-link active">Formateurs</a>
+            <a href="/admin/groupes" class="admin-sidebar-link">Groupes</a>
+            <a href="/admin/specialites" class="admin-sidebar-link">Spécialités</a>
+            <a href="/admin/cours" class="admin-sidebar-link">Cours</a>
+            <a href="/admin/sessions" class="admin-sidebar-link">Sessions</a>
+            <a href="/admin/inscriptions" class="admin-sidebar-link">Inscriptions</a>
+        </nav>
+    </aside>
+
+    <div class="admin-main-area">
+        <header class="admin-topbar">
+            <div class="admin-topbar-user">
+                <div class="admin-user-meta">
+                    <div class="admin-user-name" th:text="${#authentication.name}">admin@example.com</div>
+                    <div class="admin-user-role">Administrateur</div>
+                </div>
+                <form th:action="@{/admin/logout}" method="post">
+                    <button type="submit" class="admin-btn-ghost">Déconnexion</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="admin-main">
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">Formateurs</h1>
+            <p class="admin-page-subtitle">Gérez les comptes et spécialités des formateurs</p>
+        </div>
+        <a href="/admin/formateurs/new" class="admin-btn-primary">Nouveau formateur</a>
+    </div>
+
+    <section class="admin-card admin-table-card">
+        <div class="admin-table-wrapper">
+            <table class="admin-table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Email</th>
+                    <th>Spécialité</th>
+                    <th>Date d'embauche</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="formateur : ${formateurs}">
+                    <td th:text="${formateur.id}">1</td>
+                    <td th:text="${formateur.nom}">Nom</td>
+                    <td th:text="${formateur.prenom}">Prénom</td>
+                    <td th:text="${formateur.email}">email@example.com</td>
+                    <td th:text="${formateur.specialite != null ? formateur.specialite : '—'}">Spécialité</td>
+                    <td th:text="${formateur.dateEmbauche}">2024-01-01</td>
+                    <td>
+                        <div class="admin-actions">
+                            <a th:href="@{'/admin/formateurs/' + ${formateur.id} + '/edit'}" class="admin-btn-ghost">Modifier</a>
+                            <form th:action="@{'/admin/formateurs/' + ${formateur.id} + '/delete'}" method="post">
+                                <button type="submit" class="admin-btn-danger" onclick="return confirm('Supprimer ce formateur ?');">Supprimer</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

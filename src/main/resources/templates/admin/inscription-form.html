@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin - Inscription</title>
+    <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-shell">
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <div class="admin-sidebar-brand">
+            <div class="admin-sidebar-logo">TC</div>
+            <div>
+                <div class="admin-sidebar-title">Training Center</div>
+                <div class="admin-sidebar-subtitle">Espace administrateur</div>
+            </div>
+        </div>
+        <nav class="admin-sidebar-nav">
+            <a href="/admin/dashboard" class="admin-sidebar-link">Dashboard</a>
+            <a href="/admin/etudiants" class="admin-sidebar-link">Étudiants</a>
+            <a href="/admin/formateurs" class="admin-sidebar-link">Formateurs</a>
+            <a href="/admin/groupes" class="admin-sidebar-link">Groupes</a>
+            <a href="/admin/specialites" class="admin-sidebar-link">Spécialités</a>
+            <a href="/admin/cours" class="admin-sidebar-link">Cours</a>
+            <a href="/admin/sessions" class="admin-sidebar-link">Sessions</a>
+            <a href="/admin/inscriptions" class="admin-sidebar-link active">Inscriptions</a>
+        </nav>
+    </aside>
+
+    <div class="admin-main-area">
+        <header class="admin-topbar">
+            <div class="admin-topbar-user">
+                <div class="admin-user-meta">
+                    <div class="admin-user-name" th:text="${#authentication.name}">admin@example.com</div>
+                    <div class="admin-user-role">Administrateur</div>
+                </div>
+                <form th:action="@{/admin/logout}" method="post">
+                    <button type="submit" class="admin-btn-ghost">Déconnexion</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <div class="admin-page-header">
+                <div>
+                    <h1 class="admin-page-title" th:text="${inscription.id} != null ? 'Modifier l\'inscription' : 'Nouvelle inscription'"></h1>
+                    <p class="admin-page-subtitle">Associez un étudiant à une session de formation</p>
+                </div>
+            </div>
+
+            <section class="admin-card admin-card-form">
+                <form th:action="@{/admin/inscriptions/save}" method="post" class="admin-form-grid">
+                    <input type="hidden" name="id" th:value="${inscription.id}" />
+
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Étudiant</label>
+                        <select class="admin-form-input" name="etudiantId" required>
+                            <option th:each="e : ${etudiants}"
+                                    th:value="${e.id}"
+                                    th:text="${e.nom + ' ' + e.prenom}"
+                                    th:selected="${inscription.etudiant} != null and inscription.etudiant.id == e.id"></option>
+                        </select>
+                    </div>
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Session</label>
+                        <select class="admin-form-input" name="sessionId" required>
+                            <option th:each="s : ${sessions}"
+                                    th:value="${s.id}"
+                                    th:text="${s.libelle}"
+                                    th:selected="${inscription.session} != null and inscription.session.id == s.id"></option>
+                        </select>
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Date d'inscription</label>
+                        <input type="date" class="admin-form-input" name="dateInscription" th:value="${inscription.dateInscription}" />
+                    </div>
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Statut</label>
+                        <input type="text" class="admin-form-input" name="statut" th:value="${inscription.statut}" />
+                    </div>
+
+                    <div class="admin-form-actions admin-form-group-full">
+                        <button type="submit" class="admin-btn-primary">Enregistrer</button>
+                        <a href="/admin/inscriptions" class="admin-btn-ghost">Annuler</a>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>
